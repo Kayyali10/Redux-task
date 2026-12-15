@@ -39,14 +39,22 @@ const cartSlice = createSlice({
                 });
 
             }
-        }
+        },
+
+        //remove from cart 
+         removeFromCart: (state,action) =>{
+            state.items = state.items.filter(
+                (item) => item.id !==action.payload
+            );
+         }
+
 
     }
 
 });
 
 // Export actions
-export const { addToCart } = cartSlice.actions;
+export const { addToCart , removeFromCart} = cartSlice.actions;
 
 // Export reducer
 export default cartSlice.reducer;

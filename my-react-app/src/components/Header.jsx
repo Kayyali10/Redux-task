@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { removeFromCart } from "../redux/cartSlice";
+
 
 function Header() {
 
@@ -10,6 +12,8 @@ function Header() {
 
     // Show or hide the cart
     const [showCart, setShowCart] = useState(false);
+
+    const dispatch = useDispatch();
 
     // Calculate total quantity
     const totalQuantity = items.reduce(
@@ -56,6 +60,13 @@ function Header() {
                                 <p>
                                     Price: {item.price * item.quantity} JOD
                                 </p>
+
+                                <button
+                                    className="remove-btn"
+                                    onClick={() => dispatch(removeFromCart(item.id))}
+                                >
+                                    Remove
+                                </button>
 
                                 <hr />
 
