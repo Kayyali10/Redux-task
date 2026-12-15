@@ -1,0 +1,259 @@
+/* =========================
+   Header
+========================= */
+
+.header {
+    background-color: #0f172a;
+    color: white;
+    padding: 20px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    box-shadow: 0 4px 15px #00000015;
+}
+
+.header h2 {
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+/* Cart button */
+
+.header button {
+    background-color: #4f46e5;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.header button:hover {
+    background-color: #4338ca;
+}
+
+
+/* =========================
+   Products Section
+========================= */
+
+.products {
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.products h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+
+/* =========================
+   Products Container
+========================= */
+
+.products-container {
+    display: grid;
+
+    /* Responsive product columns */
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+
+    gap: 25px;
+}
+
+
+/* =========================
+   Product Card
+========================= */
+
+.product-card {
+    background-color: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px #00000008;
+
+    transition: 0.3s;
+}
+
+/* Move card up when hovering */
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #00000015;
+}
+
+.product-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* Product price */
+
+.product-card p {
+    color: #4f46e5;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Add to cart button */
+
+.product-card button {
+    width: 100%;
+    background-color: #4f46e5;
+    color: white;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+.product-card button:hover {
+    background-color: #4338ca;
+}
+
+.product-card button:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   Shopping Cart
+========================= */
+
+.cart-box {
+    position: absolute;
+
+    /* Display below the header */
+    top: calc(100% + 10px);
+    right: 5%;
+
+    width: 350px;
+    max-width: 90vw;
+    max-height: 75vh;
+    overflow-y: auto;
+
+    background-color: white;
+    color: #1e293b;
+
+    padding: 25px;
+    border-radius: 15px;
+
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px #00000020;
+
+    animation: showCart 0.3s ease;
+}
+
+.cart-box h3 {
+    margin-bottom: 20px;
+}
+
+.cart-box > h3:last-child {
+    color: #4f46e5;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   Cart Item
+========================= */
+
+.cart-item {
+    background-color: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.cart-item p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.cart-item p:first-child {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.cart-item hr {
+    display: none;
+}
+
+
+/* =========================
+   Cart Animation
+========================= */
+
+@keyframes showCart {
+
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 15px;
+    }
+
+    .header h2 {
+        font-size: 20px;
+    }
+
+    .header button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    .products {
+        padding: 25px 15px;
+    }
+
+    .products-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        padding: 20px 12px;
+    }
+
+    .product-card h3 {
+        font-size: 17px;
+        overflow-wrap: anywhere;
+    }
+
+    .product-card p {
+        font-size: 19px;
+    }
+
+    .cart-box {
+        right: 15px;
+        width: calc(100vw - 30px);
+    }
+}
